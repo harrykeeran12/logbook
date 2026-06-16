@@ -218,7 +218,7 @@ export default function AircraftPage() {
                           />
                           {p.transponderCode}
                           {p.transponderType && (
-                            <span className="text-gray-400 dark:text-gray-500">
+                            <span className="text-gray-400 dark:text-gray-500 roboto-mono">
                               ({p.transponderType})
                             </span>
                           )}

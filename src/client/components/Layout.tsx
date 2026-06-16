@@ -1,5 +1,10 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMoon, faSun, faCode } from "@fortawesome/free-solid-svg-icons";
+import {
+  faMoon,
+  faSun,
+  faCode,
+  faPlaneDeparture,
+} from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
 
 type Tab = "pilots" | "aircraft" | "logs" | "reports";
@@ -34,7 +39,9 @@ export default function Layout({
 
       <header className="border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-          <h1 className="text-xl font-bold">LogBook</h1>
+          <h1 className="text-xl font-bold">
+            LogBook <FontAwesomeIcon icon={faPlaneDeparture} />
+          </h1>
           <button
             onClick={onToggleDark}
             aria-label={

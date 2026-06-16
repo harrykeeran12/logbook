@@ -1,9 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;1,300&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
   @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors;
+}
+
+.roboto-mono {
+  font-family: "Roboto Mono";
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
 }
 
 .skip-link {

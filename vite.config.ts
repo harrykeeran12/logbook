@@ -9,9 +9,9 @@ export default defineConfig({
     emptyOutDir: true,
   },
   server: {
-    port: 5173,
+    port: parseInt(process.env.CLIENT_PORT || "5173", 10),
     proxy: {
-      "/api": "http://localhost:8080",
+      "/api": `http://localhost:${process.env.SERVER_PORT || "8080"}`,
     },
   },
 });
