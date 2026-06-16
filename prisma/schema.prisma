@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Pilot {
+  pilotID    String      @id @default(uuid())
+  pilotName  String      @unique @db.VarChar(255)
+  flightLogs FlightLog[]
+}
+
+model Plane {
+  planeID         String      @id @default(uuid())
+  planeName       String      @unique @db.VarChar(255)
+  transponderCode String?     @db.VarChar(6)
+  flightLogs      FlightLog[]
+}
+
+model FlightLog {
+  logID         String    @id @default(uuid())
+  pilotID       String?
+  planeID       String?
+  startDatetime DateTime  @db.DateTime
+  endDatetime   DateTime  @db.DateTime
+  pilot         Pilot?    @relation(fields: [pilotID], references: [pilotID], onDelete: SetNull)
+  plane         Plane?    @relation(fields: [planeID], references: [planeID], onDelete: SetNull)
+}
+
+model FlyingSchool {
+  flyingschoolID String @id @default(uuid())
+  schoolName     String @db.VarChar(255)
+}
