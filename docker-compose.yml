@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mariadb:lts
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: planetracker
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: "mysql://root:root@db:3306/planetracker"
+      SERVER_PORT: "8080"
+    depends_on:
+      - db
+
+volumes:
+  mysql_data:
