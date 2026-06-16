@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
 
 type Tab = "pilots" | "aircraft" | "logs" | "reports";
@@ -40,7 +42,7 @@ export default function Layout({
             }
             className="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
           >
-            {darkMode ? "☀️" : "🌙"}
+            <FontAwesomeIcon icon={darkMode ? faSun : faMoon} fixedWidth />
           </button>
         </div>
 

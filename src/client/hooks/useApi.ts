@@ -33,6 +33,11 @@ export const api = {
         method: "POST",
         body: JSON.stringify({ pilotName }),
       }),
+    update: (id: string, pilotName: string) =>
+      request<import("../../shared/types.js").Pilot>(`/pilots/${id}`, {
+        method: "PUT",
+        body: JSON.stringify({ pilotName }),
+      }),
     delete: (id: string) =>
       request<void>(`/pilots/${id}`, { method: "DELETE" }),
   },
@@ -40,15 +45,15 @@ export const api = {
     list: () => request<import("../../shared/types.js").Plane[]>("/planes"),
     get: (id: string) =>
       request<import("../../shared/types.js").Plane>(`/planes/${id}`),
-    create: (planeName: string, transponderCode?: string | null) =>
+    create: (planeName: string, transponderCode?: string | null, transponderType?: string | null) =>
       request<import("../../shared/types.js").Plane>("/planes", {
         method: "POST",
-        body: JSON.stringify({ planeName, transponderCode }),
+        body: JSON.stringify({ planeName, transponderCode, transponderType }),
       }),
-    update: (id: string, planeName: string, transponderCode?: string | null) =>
+    update: (id: string, planeName: string, transponderCode?: string | null, transponderType?: string | null) =>
       request<import("../../shared/types.js").Plane>(`/planes/${id}`, {
         method: "PUT",
-        body: JSON.stringify({ planeName, transponderCode }),
+        body: JSON.stringify({ planeName, transponderCode, transponderType }),
       }),
     delete: (id: string) =>
       request<void>(`/planes/${id}`, { method: "DELETE" }),
@@ -60,9 +65,26 @@ export const api = {
       planeID: string;
       startDatetime: string;
       endDatetime: string;
+      notes?: string | null;
+      category?: string | null;
     }) =>
       request<import("../../shared/types.js").FlightLog>("/logs", {
         method: "POST",
+        body: JSON.stringify(data),
+      }),
+    update: (
+      id: string,
+      data: {
+        pilotID?: string;
+        planeID?: string;
+        startDatetime?: string;
+        endDatetime?: string;
+        notes?: string | null;
+        category?: string | null;
+      },
+    ) =>
+      request<import("../../shared/types.js").FlightLog>(`/logs/${id}`, {
+        method: "PUT",
         body: JSON.stringify(data),
       }),
     delete: (id: string) => request<void>(`/logs/${id}`, { method: "DELETE" }),

@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faX } from "@fortawesome/free-solid-svg-icons";
 import { useState, useEffect } from "react";
 import { api, ApiError } from "../hooks/useApi.js";
 import { useToast } from "../components/Toast.js";
@@ -21,6 +23,8 @@ export default function PilotsPage() {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [editName, setEditName] = useState("");
   const { show } = useToast();
 
   async function load() {
@@ -117,18 +121,81 @@ export default function PilotsPage() {
               >
                 {initials(p.pilotName)}
               </div>
-              <div>
-                <p className="font-medium">{p.pilotName}</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
-                  {shortUUID(p.pilotID)}
-                </p>
+              <div className="flex-1 min-w-0">
+                {editing === p.pilotID ? (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (!editName.trim()) return;
+                      setSubmitting(true);
+                      try {
+                        await api.pilots.update(p.pilotID, editName.trim());
+                        show("Pilot updated");
+                        setEditing(null);
+                        await load();
+                      } catch (err) {
+                        show(
+                          err instanceof ApiError
+                            ? err.message
+                            : "Failed to update pilot",
+                          "error",
+                        );
+                      } finally {
+                        setSubmitting(false);
+                      }
+                    }}
+                    className="flex gap-1"
+                  >
+                    <label htmlFor={`edit-name-${p.pilotID}`} className="sr-only">
+                      Pilot name
+                    </label>
+                    <input
+                      id={`edit-name-${p.pilotID}`}
+                      type="text"
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                      className="flex-1 min-w-0 px-2 py-1 text-sm border rounded dark:bg-gray-700 dark:border-gray-600"
+                      autoFocus
+                      required
+                    />
+                    <button
+                      type="submit"
+                      disabled={submitting || !editName.trim()}
+                      className="px-2 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50"
+                    >
+                      Save
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditing(null)}
+                      className="px-2 py-1 text-xs bg-gray-400 text-white rounded hover:bg-gray-500"
+                    >
+                      Cancel
+                    </button>
+                  </form>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => {
+                        setEditing(p.pilotID);
+                        setEditName(p.pilotName);
+                      }}
+                      className="font-medium text-left hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                    >
+                      {p.pilotName}
+                    </button>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      {shortUUID(p.pilotID)}
+                    </p>
+                  </>
+                )}
               </div>
               <button
                 onClick={() => handleDelete(p.pilotID)}
                 aria-label={`Delete pilot ${p.pilotName}`}
                 className="ml-2 p-1 text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/30 rounded transition-colors"
               >
-                ✕
+                <FontAwesomeIcon icon={faX} fixedWidth />
               </button>
             </div>
           ))}

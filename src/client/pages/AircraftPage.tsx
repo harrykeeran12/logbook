@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPencil, faX } from "@fortawesome/free-solid-svg-icons";
 import { useState, useEffect } from "react";
 import { api, ApiError } from "../hooks/useApi.js";
 import { useToast } from "../components/Toast.js";
@@ -7,9 +9,11 @@ export default function AircraftPage() {
   const [planes, setPlanes] = useState<Plane[]>([]);
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
+  const [type, setType] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
   const [editCode, setEditCode] = useState("");
+  const [editType, setEditType] = useState("");
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const { show } = useToast();
@@ -34,10 +38,11 @@ export default function AircraftPage() {
     if (!name.trim()) return;
     setSubmitting(true);
     try {
-      await api.planes.create(name.trim(), code.trim() || null);
+      await api.planes.create(name.trim(), code.trim() || null, type || null);
       show("Aircraft added");
       setName("");
       setCode("");
+      setType("");
       await load();
     } catch (err) {
       show(
@@ -63,11 +68,17 @@ export default function AircraftPage() {
     setEditingId(plane.planeID);
     setEditName(plane.planeName);
     setEditCode(plane.transponderCode || "");
+    setEditType(plane.transponderType || "");
   }
 
   async function handleUpdate(id: string) {
     try {
-      await api.planes.update(id, editName.trim(), editCode.trim() || null);
+      await api.planes.update(
+        id,
+        editName.trim(),
+        editCode.trim() || null,
+        editType || null,
+      );
       show("Aircraft updated");
       setEditingId(null);
       await load();
@@ -115,10 +126,23 @@ export default function AircraftPage() {
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder="Hex code (e.g. A1B2C3)"
-          className="w-72 px-3 py-2 border rounded dark:bg-gray-800 dark:border-gray-600"
+          className="w-44 min-w-[200px] px-3 py-2 border rounded dark:bg-gray-800 dark:border-gray-600"
           pattern="[0-9A-Fa-f]{0,6}"
           maxLength={6}
         />
+        <label htmlFor="transponder-type" className="sr-only">
+          Transponder type (optional)
+        </label>
+        <select
+          id="transponder-type"
+          value={type}
+          onChange={(e) => setType(e.target.value)}
+          className="px-3 py-2 border rounded dark:bg-gray-800 dark:border-gray-600"
+        >
+          <option value="">Type —</option>
+          <option value="MODE_S">Mode‑S</option>
+          <option value="ADSB">ADS‑B</option>
+        </select>
         <button
           type="submit"
           disabled={submitting || !name.trim()}
@@ -158,6 +182,16 @@ export default function AircraftPage() {
                     maxLength={6}
                     aria-label="Transponder code"
                   />
+                  <select
+                    value={editType}
+                    onChange={(e) => setEditType(e.target.value)}
+                    className="px-2 py-1 border rounded dark:bg-gray-700 dark:border-gray-600 text-sm"
+                    aria-label="Transponder type"
+                  >
+                    <option value="">Type —</option>
+                    <option value="MODE_S">Mode‑S</option>
+                    <option value="ADSB">ADS‑B</option>
+                  </select>
                   <button
                     onClick={() => handleUpdate(p.planeID)}
                     className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 text-sm"
@@ -177,12 +211,17 @@ export default function AircraftPage() {
                     <p className="font-medium">{p.planeName}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
                       {p.transponderCode ? (
-                        <span className="inline-flex items-center gap-1">
+                        <span className="inline-flex items-center gap-2">
                           <span
                             className="w-2 h-2 rounded-full bg-green-500"
                             aria-hidden="true"
                           />
                           {p.transponderCode}
+                          {p.transponderType && (
+                            <span className="text-gray-400 dark:text-gray-500">
+                              ({p.transponderType})
+                            </span>
+                          )}
                         </span>
                       ) : (
                         <span className="text-gray-400 italic">
@@ -196,14 +235,14 @@ export default function AircraftPage() {
                     aria-label={`Edit ${p.planeName}`}
                     className="p-1 text-blue-500 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded transition-colors"
                   >
-                    ✎
+                    <FontAwesomeIcon icon={faPencil} fixedWidth />
                   </button>
                   <button
                     onClick={() => handleDelete(p.planeID)}
                     aria-label={`Delete ${p.planeName}`}
                     className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/30 rounded transition-colors"
                   >
-                    ✕
+                    <FontAwesomeIcon icon={faX} fixedWidth />
                   </button>
                 </>
               )}

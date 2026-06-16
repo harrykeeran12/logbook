@@ -14,6 +14,13 @@ export function createPilotRepo(prisma: PrismaClient) {
       return prisma.pilot.create({ data: { pilotName: name } });
     },
 
+    async update(id: string, name: string): Promise<Pilot> {
+      return prisma.pilot.update({
+        where: { pilotID: id },
+        data: { pilotName: name },
+      });
+    },
+
     async delete(id: string): Promise<Pilot> {
       return prisma.pilot.delete({ where: { pilotID: id } });
     },

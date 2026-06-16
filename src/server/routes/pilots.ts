@@ -41,6 +41,19 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
   }
 });
 
+router.put("/:id", async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const data = pilotSchema.parse(req.body);
+    const pilot = await repo(req).update(
+      req.params.id as string,
+      data.pilotName,
+    );
+    res.json(pilot);
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.delete(
   "/:id",
   async (req: Request, res: Response, next: NextFunction) => {

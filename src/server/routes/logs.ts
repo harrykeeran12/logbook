@@ -39,6 +39,8 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
       planeID: data.planeID,
       startDatetime: new Date(data.startDatetime),
       endDatetime: new Date(data.endDatetime),
+      notes: data.notes ?? undefined,
+      category: data.category ?? undefined,
     });
     res.status(201).json(log);
   } catch (err) {
@@ -55,6 +57,8 @@ router.put("/:id", async (req: Request, res: Response, next: NextFunction) => {
     if (data.startDatetime)
       updateData.startDatetime = new Date(data.startDatetime);
     if (data.endDatetime) updateData.endDatetime = new Date(data.endDatetime);
+    if (data.notes !== undefined) updateData.notes = data.notes;
+    if (data.category !== undefined) updateData.category = data.category;
     const log = await repo(req).update(req.params.id as string, updateData);
     res.json(log);
   } catch (err) {

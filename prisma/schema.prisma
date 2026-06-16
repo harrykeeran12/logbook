@@ -16,6 +16,7 @@ model Plane {
   planeID         String      @id @default(uuid())
   planeName       String      @unique @db.VarChar(255)
   transponderCode String?     @db.VarChar(6)
+  transponderType String?     @db.VarChar(5)
   flightLogs      FlightLog[]
 }
 
@@ -25,6 +26,8 @@ model FlightLog {
   planeID       String?
   startDatetime DateTime  @db.DateTime
   endDatetime   DateTime  @db.DateTime
+  notes         String?   @db.Text
+  category      String?   @db.VarChar(30)
   pilot         Pilot?    @relation(fields: [pilotID], references: [pilotID], onDelete: SetNull)
   plane         Plane?    @relation(fields: [planeID], references: [planeID], onDelete: SetNull)
 }

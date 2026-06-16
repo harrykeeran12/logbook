@@ -37,6 +37,7 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
     const plane = await repo(req).create(
       data.planeName,
       data.transponderCode ?? undefined,
+      data.transponderType ?? undefined,
     );
     res.status(201).json(plane);
   } catch (err) {
@@ -51,6 +52,7 @@ router.put("/:id", async (req: Request, res: Response, next: NextFunction) => {
       req.params.id as string,
       data.planeName,
       data.transponderCode ?? undefined,
+      data.transponderType ?? undefined,
     );
     res.json(plane);
   } catch (err) {
