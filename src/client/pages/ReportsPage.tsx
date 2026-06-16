@@ -1,5 +1,8 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown, faChevronRight } from "@fortawesome/free-solid-svg-icons";
+import {
+  faChevronDown,
+  faChevronRight,
+} from "@fortawesome/free-solid-svg-icons";
 import { useState, useEffect } from "react";
 import { api } from "../hooks/useApi.js";
 import { useToast } from "../components/Toast.js";
@@ -15,12 +18,17 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const CATEGORY_COLORS: Record<string, string> = {
-  INSTRUCTED: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
-  DUAL_INSTRUCTION: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-300",
+  INSTRUCTED:
+    "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
+  DUAL_INSTRUCTION:
+    "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-300",
   SOLO: "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300",
-  CROSS_COUNTRY: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
-  SIMULATED_INSTRUMENT: "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
-  NIGHT: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300",
+  CROSS_COUNTRY:
+    "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
+  SIMULATED_INSTRUMENT:
+    "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
+  NIGHT:
+    "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300",
 };
 
 function categoryLabel(cat: string | null): string {
@@ -121,9 +129,7 @@ export default function ReportsPage() {
                     <tr
                       key={r.id}
                       className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer"
-                      onClick={() =>
-                        setExpanded(isOpen ? null : r.id)
-                      }
+                      onClick={() => setExpanded(isOpen ? null : r.id)}
                     >
                       <td className="py-3 pr-4 font-medium w-[45%]">
                         {r.categories.length > 0 && (
@@ -240,7 +246,9 @@ export default function ReportsPage() {
                     className="border-b border-gray-100 dark:border-gray-800"
                   >
                     <td className="py-3 pr-4 font-medium w-[45%]">{r.name}</td>
-                    <td className="py-3 pr-4 w-[30%]">{r.totalHours.toFixed(2)}h</td>
+                    <td className="py-3 pr-4 w-[30%]">
+                      {r.totalHours.toFixed(2)}h
+                    </td>
                     <td className="py-3 w-[25%]">{r.flightCount}</td>
                   </tr>
                 ))}

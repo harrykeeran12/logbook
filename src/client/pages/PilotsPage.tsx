@@ -146,7 +146,10 @@ export default function PilotsPage() {
                     }}
                     className="flex gap-1"
                   >
-                    <label htmlFor={`edit-name-${p.pilotID}`} className="sr-only">
+                    <label
+                      htmlFor={`edit-name-${p.pilotID}`}
+                      className="sr-only"
+                    >
                       Pilot name
                     </label>
                     <input

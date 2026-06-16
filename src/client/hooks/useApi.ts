@@ -45,12 +45,21 @@ export const api = {
     list: () => request<import("../../shared/types.js").Plane[]>("/planes"),
     get: (id: string) =>
       request<import("../../shared/types.js").Plane>(`/planes/${id}`),
-    create: (planeName: string, transponderCode?: string | null, transponderType?: string | null) =>
+    create: (
+      planeName: string,
+      transponderCode?: string | null,
+      transponderType?: string | null,
+    ) =>
       request<import("../../shared/types.js").Plane>("/planes", {
         method: "POST",
         body: JSON.stringify({ planeName, transponderCode, transponderType }),
       }),
-    update: (id: string, planeName: string, transponderCode?: string | null, transponderType?: string | null) =>
+    update: (
+      id: string,
+      planeName: string,
+      transponderCode?: string | null,
+      transponderType?: string | null,
+    ) =>
       request<import("../../shared/types.js").Plane>(`/planes/${id}`, {
         method: "PUT",
         body: JSON.stringify({ planeName, transponderCode, transponderType }),

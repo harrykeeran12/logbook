@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
+import { faMoon, faSun, faCode } from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
 
 type Tab = "pilots" | "aircraft" | "logs" | "reports";
@@ -42,7 +42,7 @@ export default function Layout({
             }
             className="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
           >
-            <FontAwesomeIcon icon={darkMode ? faSun : faMoon} fixedWidth />
+            <FontAwesomeIcon icon={darkMode ? faSun : faMoon} />
           </button>
         </div>
 
@@ -81,6 +81,12 @@ export default function Layout({
       >
         {children}
       </main>
+      <footer className="w-full mx-auto text-center py-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 opacity-40 bg-white dark:bg-gray-800 ">
+        Created by Harry Keeran.{" "}
+        <a href="https://github.com/harrykeeran12">
+          <FontAwesomeIcon icon={faCode} />
+        </a>
+      </footer>
     </div>
   );
 }

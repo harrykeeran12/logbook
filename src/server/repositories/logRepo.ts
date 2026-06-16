@@ -111,7 +111,11 @@ export function createLogRepo(prisma: PrismaClient) {
         name: string;
         totalHours: number;
         flightCount: number;
-        categories: { category: string | null; totalHours: number; flightCount: number }[];
+        categories: {
+          category: string | null;
+          totalHours: number;
+          flightCount: number;
+        }[];
       }[]
     > {
       const pilots = await prisma.pilot.findMany({
@@ -130,7 +134,11 @@ export function createLogRepo(prisma: PrismaClient) {
         (p: {
           pilotID: string;
           pilotName: string;
-          flightLogs: { startDatetime: Date; endDatetime: Date; category: string | null }[];
+          flightLogs: {
+            startDatetime: Date;
+            endDatetime: Date;
+            category: string | null;
+          }[];
         }) => {
           const totalHours = p.flightLogs.reduce(
             (sum: number, l) =>
@@ -138,7 +146,10 @@ export function createLogRepo(prisma: PrismaClient) {
               (l.endDatetime.getTime() - l.startDatetime.getTime()) / 3600000,
             0,
           );
-          const catMap = new Map<string, { totalHours: number; flightCount: number }>();
+          const catMap = new Map<
+            string,
+            { totalHours: number; flightCount: number }
+          >();
           for (const l of p.flightLogs) {
             const key = l.category ?? "Uncategorized";
             const prev = catMap.get(key) ?? { totalHours: 0, flightCount: 0 };

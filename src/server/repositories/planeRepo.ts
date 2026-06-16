@@ -10,9 +10,17 @@ export function createPlaneRepo(prisma: PrismaClient) {
       return prisma.plane.findUnique({ where: { planeID: id } });
     },
 
-    async create(name: string, transponderCode?: string, transponderType?: string): Promise<Plane> {
+    async create(
+      name: string,
+      transponderCode?: string,
+      transponderType?: string,
+    ): Promise<Plane> {
       return prisma.plane.create({
-        data: { planeName: name, transponderCode: transponderCode || null, transponderType: transponderType || null },
+        data: {
+          planeName: name,
+          transponderCode: transponderCode || null,
+          transponderType: transponderType || null,
+        },
       });
     },
 
@@ -24,7 +32,11 @@ export function createPlaneRepo(prisma: PrismaClient) {
     ): Promise<Plane> {
       return prisma.plane.update({
         where: { planeID: id },
-        data: { planeName: name, transponderCode: transponderCode || null, transponderType: transponderType || null },
+        data: {
+          planeName: name,
+          transponderCode: transponderCode || null,
+          transponderType: transponderType || null,
+        },
       });
     },
 
