@@ -1,0 +1,12 @@
+# HTTPS is automatic when you add a real domain here.
+# Example:
+#   planetracker.example.com {
+#       reverse_proxy app:8080
+#   }
+#
+# Replace ":80" below with your domain and Caddy will
+# auto-provision a Let's Encrypt certificate on first request.
+
+:80 {
+    reverse_proxy app:8080
+}

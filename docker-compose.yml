@@ -1,4 +1,16 @@
 services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - app
+
   db:
     image: mariadb:lts
     restart: unless-stopped
@@ -6,15 +18,15 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: planetracker
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
 
   app:
     build: .
     restart: unless-stopped
-    ports:
-      - "8080:8080"
+    expose:
+      - "8080"
     environment:
       DATABASE_URL: "mysql://root:root@db:3306/planetracker"
       SERVER_PORT: "8080"
@@ -23,3 +35,4 @@ services:
 
 volumes:
   mysql_data:
+  caddy_data:
