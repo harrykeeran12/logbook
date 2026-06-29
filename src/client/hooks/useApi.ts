@@ -162,7 +162,7 @@ export const api = {
       dateOfModification: string;
       status: "Complied" | "NotComplied";
       type: "AirworthinessDirective" | "ServiceBulletin" | "Modification";
-      modificationNotes?: string | null;
+      modificationNotes?: string;
       partID: string;
       serialNo: string;
       planePlaneID: string;
@@ -181,7 +181,7 @@ export const api = {
         dateOfModification?: string;
         status?: "Complied" | "NotComplied";
         type?: "AirworthinessDirective" | "ServiceBulletin" | "Modification";
-        modificationNotes?: string | null;
+        modificationNotes?: string;
         partID?: string;
         serialNo?: string;
         planePlaneID?: string;

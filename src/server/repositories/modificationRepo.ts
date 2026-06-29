@@ -1,4 +1,4 @@
-import type { PrismaClient, ModificationDoc } from "@prisma/client";
+import type { PrismaClient, ModificationDoc, Status, ModType } from "@prisma/client";
 
 export function createModificationRepo(prisma: PrismaClient) {
   return {
@@ -21,9 +21,9 @@ export function createModificationRepo(prisma: PrismaClient) {
     async create(data: {
       subject: string;
       dateOfModification: Date;
-      status: string;
-      type: string;
-      modificationNotes?: string | null;
+      status: Status;
+      type: ModType;
+      modificationNotes: string;
       partID: string;
       serialNo: string;
       planePlaneID: string;
@@ -32,9 +32,9 @@ export function createModificationRepo(prisma: PrismaClient) {
         data: {
           subject: data.subject,
           dateOfModification: data.dateOfModification,
-          status: data.status as any,
-          type: data.type as any,
-          modificationNotes: data.modificationNotes ?? null,
+          status: data.status,
+          type: data.type,
+          modificationNotes: data.modificationNotes,
           partID: data.partID,
           serialNo: data.serialNo,
           planePlaneID: data.planePlaneID,
@@ -48,30 +48,32 @@ export function createModificationRepo(prisma: PrismaClient) {
       data: {
         subject?: string;
         dateOfModification?: Date;
-        status?: string;
-        type?: string;
-        modificationNotes?: string | null;
+        status?: Status;
+        type?: ModType;
+        modificationNotes?: string;
         partID?: string;
         serialNo?: string;
         planePlaneID?: string;
       },
     ): Promise<ModificationDoc> {
-      const updateData: Record<string, unknown> = {};
-      if (data.subject !== undefined) updateData.subject = data.subject;
-      if (data.dateOfModification !== undefined)
-        updateData.dateOfModification = data.dateOfModification;
-      if (data.status !== undefined) updateData.status = data.status;
-      if (data.type !== undefined) updateData.type = data.type;
-      if (data.modificationNotes !== undefined)
-        updateData.modificationNotes = data.modificationNotes;
-      if (data.partID !== undefined) updateData.partID = data.partID;
-      if (data.serialNo !== undefined) updateData.serialNo = data.serialNo;
-      if (data.planePlaneID !== undefined)
-        updateData.planePlaneID = data.planePlaneID;
-
       return prisma.modificationDoc.update({
         where: { equipmentID: id },
-        data: updateData,
+        data: {
+          ...(data.subject !== undefined && { subject: data.subject }),
+          ...(data.dateOfModification !== undefined && {
+            dateOfModification: data.dateOfModification,
+          }),
+          ...(data.status !== undefined && { status: data.status }),
+          ...(data.type !== undefined && { type: data.type }),
+          ...(data.modificationNotes !== undefined && {
+            modificationNotes: data.modificationNotes,
+          }),
+          ...(data.partID !== undefined && { partID: data.partID }),
+          ...(data.serialNo !== undefined && { serialNo: data.serialNo }),
+          ...(data.planePlaneID !== undefined && {
+            planePlaneID: data.planePlaneID,
+          }),
+        },
         include: { plane: true },
       });
     },

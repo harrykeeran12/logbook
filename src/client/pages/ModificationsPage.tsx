@@ -89,7 +89,7 @@ export default function ModificationsPage() {
         dateOfModification: new Date(date).toISOString(),
         status,
         type,
-        modificationNotes: notes.trim() || null,
+        modificationNotes: notes.trim() || "",
         partID: partID.trim(),
         serialNo: serialNo.trim(),
         planePlaneID: selectedPlaneId,
@@ -140,7 +140,7 @@ export default function ModificationsPage() {
         updateData.dateOfModification = new Date(editDate).toISOString();
       updateData.status = editStatus;
       updateData.type = editType;
-      updateData.modificationNotes = editNotes.trim() || null;
+      updateData.modificationNotes = editNotes.trim() || "";
       if (editPartID.trim()) updateData.partID = editPartID.trim();
       if (editSerialNo.trim()) updateData.serialNo = editSerialNo.trim();
 

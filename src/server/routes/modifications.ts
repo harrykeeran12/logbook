@@ -43,7 +43,7 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
       dateOfModification: new Date(data.dateOfModification),
       status: data.status,
       type: data.type,
-      modificationNotes: data.modificationNotes ?? undefined,
+      modificationNotes: data.modificationNotes ?? "",
       partID: data.partID,
       serialNo: data.serialNo,
       planePlaneID: data.planePlaneID,
@@ -57,23 +57,22 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
 router.put("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const data = modificationUpdateSchema.parse(req.body);
-    const updateData: Record<string, unknown> = {};
-    if (data.subject !== undefined) updateData.subject = data.subject;
-    if (data.dateOfModification !== undefined)
-      updateData.dateOfModification = new Date(data.dateOfModification);
-    if (data.status !== undefined) updateData.status = data.status;
-    if (data.type !== undefined) updateData.type = data.type;
-    if (data.modificationNotes !== undefined)
-      updateData.modificationNotes = data.modificationNotes;
-    if (data.partID !== undefined) updateData.partID = data.partID;
-    if (data.serialNo !== undefined) updateData.serialNo = data.serialNo;
-    if (data.planePlaneID !== undefined)
-      updateData.planePlaneID = data.planePlaneID;
-
-    const modification = await repo(req).update(
-      req.params.id as string,
-      updateData,
-    );
+    const modification = await repo(req).update(req.params.id as string, {
+      ...(data.subject !== undefined && { subject: data.subject }),
+      ...(data.dateOfModification !== undefined && {
+        dateOfModification: new Date(data.dateOfModification),
+      }),
+      ...(data.status !== undefined && { status: data.status }),
+      ...(data.type !== undefined && { type: data.type }),
+      ...(data.modificationNotes !== undefined && {
+        modificationNotes: data.modificationNotes ?? "",
+      }),
+      ...(data.partID !== undefined && { partID: data.partID }),
+      ...(data.serialNo !== undefined && { serialNo: data.serialNo }),
+      ...(data.planePlaneID !== undefined && {
+        planePlaneID: data.planePlaneID,
+      }),
+    });
     res.json(modification);
   } catch (err) {
     next(err);
