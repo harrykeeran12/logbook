@@ -19,10 +19,23 @@ Open http://localhost:5173.
 ### Docker
 
 ```bash
+# 1. Create environment file with database credentials
+cat > docker.env << 'EOF'
+DATABASE_URL=mysql://root:root@db:3306/planetracker
+MYSQL_ROOT_PASSWORD=root
+MYSQL_DATABASE=planetracker
+EOF
+
+# 2. Start all services
 docker compose up -d
+
+# 3. Run database migrations
 docker compose exec app npx prisma migrate deploy
+
 # Open http://localhost:8080
 ```
+
+> `docker.env` is gitignored. The credentials above are the defaults — change the passwords before deploying publicly.
 
 ## Scripts
 

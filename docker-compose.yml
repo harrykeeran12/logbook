@@ -14,9 +14,8 @@ services:
   db:
     image: mariadb:lts
     restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: planetracker
+    env_file:
+      - docker.env
     ports:
       - "127.0.0.1:3306:3306"
     volumes:
@@ -27,8 +26,9 @@ services:
     restart: unless-stopped
     expose:
       - "8080"
+    env_file:
+      - docker.env
     environment:
-      DATABASE_URL: "mysql://root:root@db:3306/planetracker"
       SERVER_PORT: "8080"
     depends_on:
       - db
