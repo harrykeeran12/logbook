@@ -10,6 +10,7 @@ import pilotRoutes from "./server/routes/pilots.js";
 import planeRoutes from "./server/routes/planes.js";
 import logRoutes from "./server/routes/logs.js";
 import reportRoutes from "./server/routes/reports.js";
+import ownerRoutes from "./server/routes/owners.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -31,6 +32,7 @@ app.use("/api/pilots", pilotRoutes);
 app.use("/api/planes", planeRoutes);
 app.use("/api/logs", logRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/owners", ownerRoutes);
 
 const clientDist = path.resolve(__dirname, "../dist/client");
 app.use(express.static(clientDist));

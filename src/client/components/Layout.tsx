@@ -7,12 +7,13 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
 
-type Tab = "pilots" | "aircraft" | "logs" | "reports";
+type Tab = "pilots" | "aircraft" | "logs" | "reports" | "owners";
 
 const tabs: { id: Tab; label: string }[] = [
   { id: "pilots", label: "Pilots" },
   { id: "aircraft", label: "Aircraft" },
   { id: "logs", label: "Flight Logs" },
+  { id: "owners", label: "Owners" },
   { id: "reports", label: "Reports" },
 ];
 

@@ -45,24 +45,36 @@ export const api = {
     list: () => request<import("../../shared/types.js").Plane[]>("/planes"),
     get: (id: string) =>
       request<import("../../shared/types.js").Plane>(`/planes/${id}`),
-    create: (
-      planeName: string,
-      transponderCode?: string | null,
-      transponderType?: string | null,
-    ) =>
+    create: (data: {
+      planeName: string;
+      transponderCode?: string | null;
+      transponderType: "ADSB" | "MODE_S";
+      ownerOwnerID: string;
+      aircraftHours: string;
+      engineHours: string;
+      propellerHours: string;
+      totalFlights: number;
+    }) =>
       request<import("../../shared/types.js").Plane>("/planes", {
         method: "POST",
-        body: JSON.stringify({ planeName, transponderCode, transponderType }),
+        body: JSON.stringify(data),
       }),
     update: (
       id: string,
-      planeName: string,
-      transponderCode?: string | null,
-      transponderType?: string | null,
+      data: {
+        planeName: string;
+        transponderCode?: string | null;
+        transponderType?: "ADSB" | "MODE_S";
+        ownerOwnerID?: string;
+        aircraftHours?: string;
+        engineHours?: string;
+        propellerHours?: string;
+        totalFlights?: number;
+      },
     ) =>
       request<import("../../shared/types.js").Plane>(`/planes/${id}`, {
         method: "PUT",
-        body: JSON.stringify({ planeName, transponderCode, transponderType }),
+        body: JSON.stringify(data),
       }),
     delete: (id: string) =>
       request<void>(`/planes/${id}`, { method: "DELETE" }),
@@ -97,6 +109,42 @@ export const api = {
         body: JSON.stringify(data),
       }),
     delete: (id: string) => request<void>(`/logs/${id}`, { method: "DELETE" }),
+  },
+  owners: {
+    list: () => request<import("../../shared/types.js").Owner[]>("/owners"),
+    get: (id: string) =>
+      request<import("../../shared/types.js").Owner>(`/owners/${id}`),
+    create: (data: {
+      ownerName: string;
+      address: string;
+      billingAddress: string;
+      telephoneNumber: string;
+      emailAddress: string;
+      mobileNumber: string;
+      accountNumber: string;
+    }) =>
+      request<import("../../shared/types.js").Owner>("/owners", {
+        method: "POST",
+        body: JSON.stringify(data),
+      }),
+    update: (
+      id: string,
+      data: {
+        ownerName?: string;
+        address?: string;
+        billingAddress?: string;
+        telephoneNumber?: string;
+        emailAddress?: string;
+        mobileNumber?: string;
+        accountNumber?: string;
+      },
+    ) =>
+      request<import("../../shared/types.js").Owner>(`/owners/${id}`, {
+        method: "PUT",
+        body: JSON.stringify(data),
+      }),
+    delete: (id: string) =>
+      request<void>(`/owners/${id}`, { method: "DELETE" }),
   },
   reports: {
     pilots: () =>

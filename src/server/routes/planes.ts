@@ -34,11 +34,16 @@ router.get("/:id", async (req: Request, res: Response, next: NextFunction) => {
 router.post("/", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const data = planeSchema.parse(req.body);
-    const plane = await repo(req).create(
-      data.planeName,
-      data.transponderCode ?? undefined,
-      data.transponderType ?? undefined,
-    );
+    const plane = await repo(req).create({
+      planeName: data.planeName,
+      transponderCode: data.transponderCode ?? undefined,
+      transponderType: data.transponderType,
+      ownerOwnerID: data.ownerOwnerID,
+      aircraftHours: data.aircraftHours,
+      engineHours: data.engineHours,
+      propellerHours: data.propellerHours,
+      totalFlights: data.totalFlights,
+    });
     res.status(201).json(plane);
   } catch (err) {
     next(err);
@@ -48,12 +53,16 @@ router.post("/", async (req: Request, res: Response, next: NextFunction) => {
 router.put("/:id", async (req: Request, res: Response, next: NextFunction) => {
   try {
     const data = planeUpdateSchema.parse(req.body);
-    const plane = await repo(req).update(
-      req.params.id as string,
-      data.planeName,
-      data.transponderCode ?? undefined,
-      data.transponderType ?? undefined,
-    );
+    const plane = await repo(req).update(req.params.id as string, {
+      planeName: data.planeName,
+      transponderCode: data.transponderCode ?? undefined,
+      transponderType: data.transponderType,
+      ownerOwnerID: data.ownerOwnerID,
+      aircraftHours: data.aircraftHours,
+      engineHours: data.engineHours,
+      propellerHours: data.propellerHours,
+      totalFlights: data.totalFlights,
+    });
     res.json(plane);
   } catch (err) {
     next(err);

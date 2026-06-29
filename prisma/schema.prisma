@@ -11,28 +11,72 @@ model Pilot {
   pilotName  String      @unique @db.VarChar(255)
   flightLogs FlightLog[]
 }
+enum TransponderType{
+ADSB
+MODE_S
+}
 
 model Plane {
-  planeID         String      @id @default(uuid())
-  planeName       String      @unique @db.VarChar(255)
-  transponderCode String?     @db.VarChar(6)
-  transponderType String?     @db.VarChar(5)
+  planeID         String            @id @default(uuid())
+  planeName       String            @unique @db.VarChar(255)
+  transponderCode String?           @db.VarChar(6)
+  transponderType TransponderType
   flightLogs      FlightLog[]
+  owner           Owner             @relation(fields: [ownerOwnerID], references: [ownerID])
+  ownerOwnerID    String
+  equipmentLists  ModificationDoc[]
+  aircraftHours   String  @db.VarChar(6)
+  engineHours     String  @db.VarChar(6)
+  propellerHours  String  @db.VarChar(6)
+  totalFlights    Int
 }
 
 model FlightLog {
-  logID         String    @id @default(uuid())
+  logID         String   @id @default(uuid())
   pilotID       String?
   planeID       String?
-  startDatetime DateTime  @db.DateTime
-  endDatetime   DateTime  @db.DateTime
-  notes         String?   @db.Text
-  category      String?   @db.VarChar(30)
-  pilot         Pilot?    @relation(fields: [pilotID], references: [pilotID], onDelete: SetNull)
-  plane         Plane?    @relation(fields: [planeID], references: [planeID], onDelete: SetNull)
+  startDatetime DateTime @db.DateTime
+  endDatetime   DateTime @db.DateTime
+  notes         String?  @db.Text
+  category      String?  @db.VarChar(30)
+  pilot         Pilot?   @relation(fields: [pilotID], references: [pilotID], onDelete: SetNull)
+  plane         Plane?   @relation(fields: [planeID], references: [planeID], onDelete: SetNull)
+}
+
+enum Status {
+  Complied
+  NotComplied
+}
+
+enum ModType {
+  AirworthinessDirective
+  ServiceBulletin
+  Modification
+}
+
+model ModificationDoc {
+  equipmentID        String   @id @default(uuid())
+  subject            String
+  dateOfModification DateTime @db.DateTime
+  status             Status
+  type               ModType
+  plane              Plane    @relation(fields: [planePlaneID], references: [planeID])
+  planePlaneID       String
 }
 
 model FlyingSchool {
   flyingschoolID String @id @default(uuid())
   schoolName     String @db.VarChar(255)
+}
+
+model Owner {
+  ownerID         String  @id @default(uuid())
+  ownerName       String  @db.VarChar(255)
+  address         String  @db.VarChar(255)
+  billingAddress  String  @db.VarChar(255)
+  telephoneNumber String  @db.VarChar(11)
+  emailAddress    String  @db.VarChar(255)
+  mobileNumber    String  @db.VarChar(11)
+  accountNumber   String @db.VarChar(8)
+  planes          Plane[]
 }

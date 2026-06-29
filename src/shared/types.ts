@@ -3,11 +3,30 @@ export interface Pilot {
   pilotName: string;
 }
 
+export interface Owner {
+  ownerID: string;
+  ownerName: string;
+  address: string;
+  billingAddress: string;
+  telephoneNumber: string;
+  emailAddress: string;
+  mobileNumber: string;
+  accountNumber: string;
+}
+
+export type TransponderType = "ADSB" | "MODE_S";
+
 export interface Plane {
   planeID: string;
   planeName: string;
   transponderCode: string | null;
-  transponderType: string | null;
+  transponderType: TransponderType;
+  ownerOwnerID: string;
+  owner?: Owner;
+  aircraftHours: string;
+  engineHours: string;
+  propellerHours: string;
+  totalFlights: number;
 }
 
 export interface FlightLog {

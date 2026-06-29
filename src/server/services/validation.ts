@@ -6,7 +6,27 @@ export const pilotSchema = z.object({
   pilotName: z.string().min(1).max(255),
 });
 
-const transponderTypeSchema = z.enum(["MODE_S", "ADSB"]).nullable().optional();
+const transponderTypeSchema = z.enum(["MODE_S", "ADSB"]);
+
+export const ownerSchema = z.object({
+  ownerName: z.string().min(1).max(255),
+  address: z.string().min(1).max(255),
+  billingAddress: z.string().min(1).max(255),
+  telephoneNumber: z.string().regex(/^\d{11}$/, "Must be 11 digits"),
+  emailAddress: z.string().min(1).max(255),
+  mobileNumber: z.string().regex(/^\d{11}$/, "Must be 11 digits"),
+  accountNumber: z.string().regex(/^\d{8}$/, "Must be 8 digits"),
+});
+
+export const ownerUpdateSchema = z.object({
+  ownerName: z.string().min(1).max(255).optional(),
+  address: z.string().min(1).max(255).optional(),
+  billingAddress: z.string().min(1).max(255).optional(),
+  telephoneNumber: z.string().regex(/^\d{11}$/, "Must be 11 digits").optional(),
+  emailAddress: z.string().min(1).max(255).optional(),
+  mobileNumber: z.string().regex(/^\d{11}$/, "Must be 11 digits").optional(),
+  accountNumber: z.string().regex(/^\d{8}$/, "Must be 8 digits").optional(),
+});
 
 export const planeSchema = z.object({
   planeName: z.string().min(1).max(255),
@@ -16,6 +36,11 @@ export const planeSchema = z.object({
     .nullable()
     .optional(),
   transponderType: transponderTypeSchema,
+  ownerOwnerID: z.string().uuid(),
+  aircraftHours: z.string().regex(/^\d{1,3}:[0-5]?\d$/, "Must be in HHH:MM format"),
+  engineHours: z.string().regex(/^\d{1,3}:[0-5]?\d$/, "Must be in HHH:MM format"),
+  propellerHours: z.string().regex(/^\d{1,3}:[0-5]?\d$/, "Must be in HHH:MM format"),
+  totalFlights: z.number().int().min(0),
 });
 
 export const planeUpdateSchema = z.object({
@@ -26,6 +51,11 @@ export const planeUpdateSchema = z.object({
     .nullable()
     .optional(),
   transponderType: transponderTypeSchema,
+  ownerOwnerID: z.string().uuid().optional(),
+  aircraftHours: z.string().regex(/^\d{1,3}:[0-5]?\d$/, "Must be in HHH:MM format").optional(),
+  engineHours: z.string().regex(/^\d{1,3}:[0-5]?\d$/, "Must be in HHH:MM format").optional(),
+  propellerHours: z.string().regex(/^\d{1,3}:[0-5]?\d$/, "Must be in HHH:MM format").optional(),
+  totalFlights: z.number().int().min(0).optional(),
 });
 
 const categoryEnum = z.enum([
