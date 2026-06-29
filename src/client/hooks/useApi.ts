@@ -146,6 +146,57 @@ export const api = {
     delete: (id: string) =>
       request<void>(`/owners/${id}`, { method: "DELETE" }),
   },
+  modifications: {
+    list: (planeId?: string) => {
+      const query = planeId ? `?planeId=${planeId}` : "";
+      return request<import("../../shared/types.js").ModificationDoc[]>(
+        `/modifications${query}`,
+      );
+    },
+    get: (id: string) =>
+      request<import("../../shared/types.js").ModificationDoc>(
+        `/modifications/${id}`,
+      ),
+    create: (data: {
+      subject: string;
+      dateOfModification: string;
+      status: "Complied" | "NotComplied";
+      type: "AirworthinessDirective" | "ServiceBulletin" | "Modification";
+      modificationNotes?: string | null;
+      partID: string;
+      serialNo: string;
+      planePlaneID: string;
+    }) =>
+      request<import("../../shared/types.js").ModificationDoc>(
+        "/modifications",
+        {
+          method: "POST",
+          body: JSON.stringify(data),
+        },
+      ),
+    update: (
+      id: string,
+      data: {
+        subject?: string;
+        dateOfModification?: string;
+        status?: "Complied" | "NotComplied";
+        type?: "AirworthinessDirective" | "ServiceBulletin" | "Modification";
+        modificationNotes?: string | null;
+        partID?: string;
+        serialNo?: string;
+        planePlaneID?: string;
+      },
+    ) =>
+      request<import("../../shared/types.js").ModificationDoc>(
+        `/modifications/${id}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(data),
+        },
+      ),
+    delete: (id: string) =>
+      request<void>(`/modifications/${id}`, { method: "DELETE" }),
+  },
   reports: {
     pilots: () =>
       request<import("../../shared/types.js").ReportRow[]>("/reports/pilots"),

@@ -80,6 +80,31 @@ export const logSchema = z
     message: "End time must be after start time",
   });
 
+export const statusSchema = z.enum(["Complied", "NotComplied"]);
+export const modTypeSchema = z.enum(["AirworthinessDirective", "ServiceBulletin", "Modification"]);
+
+export const modificationSchema = z.object({
+  subject: z.string().min(1),
+  dateOfModification: z.iso.datetime(),
+  status: statusSchema,
+  type: modTypeSchema,
+  modificationNotes: z.string().nullable().optional(),
+  partID: z.string().min(1).max(12),
+  serialNo: z.string().min(1).max(9),
+  planePlaneID: z.string().uuid(),
+});
+
+export const modificationUpdateSchema = z.object({
+  subject: z.string().min(1).optional(),
+  dateOfModification: z.iso.datetime().optional(),
+  status: statusSchema.optional(),
+  type: modTypeSchema.optional(),
+  modificationNotes: z.string().nullable().optional(),
+  partID: z.string().min(1).max(12).optional(),
+  serialNo: z.string().min(1).max(9).optional(),
+  planePlaneID: z.string().uuid().optional(),
+});
+
 export const logUpdateSchema = z.object({
   pilotID: z.string().uuid().optional(),
   planeID: z.string().uuid().optional(),

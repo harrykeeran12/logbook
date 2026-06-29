@@ -1,4 +1,5 @@
 import type { PrismaClient, Plane } from "@prisma/client";
+import type { TransponderType } from "../../shared/types.js";
 
 export function createPlaneRepo(prisma: PrismaClient) {
   return {
@@ -19,7 +20,7 @@ export function createPlaneRepo(prisma: PrismaClient) {
     async create(data: {
       planeName: string;
       transponderCode?: string | null;
-      transponderType?: string | null;
+      transponderType: TransponderType;
       ownerOwnerID: string;
       aircraftHours: string;
       engineHours: string;
@@ -30,7 +31,7 @@ export function createPlaneRepo(prisma: PrismaClient) {
         data: {
           planeName: data.planeName,
           transponderCode: data.transponderCode ?? null,
-          transponderType: data.transponderType ?? null,
+          transponderType: data.transponderType,
           ownerOwnerID: data.ownerOwnerID,
           aircraftHours: data.aircraftHours,
           engineHours: data.engineHours,
@@ -46,7 +47,7 @@ export function createPlaneRepo(prisma: PrismaClient) {
       data: {
         planeName: string;
         transponderCode?: string | null;
-        transponderType?: string | null;
+        transponderType?: TransponderType;
         ownerOwnerID?: string;
         aircraftHours?: string;
         engineHours?: string;
@@ -59,7 +60,7 @@ export function createPlaneRepo(prisma: PrismaClient) {
         data: {
           planeName: data.planeName,
           transponderCode: data.transponderCode ?? null,
-          transponderType: data.transponderType ?? null,
+          ...(data.transponderType !== undefined && { transponderType: data.transponderType }),
           ...(data.ownerOwnerID !== undefined && { ownerOwnerID: data.ownerOwnerID }),
           ...(data.aircraftHours !== undefined && { aircraftHours: data.aircraftHours }),
           ...(data.engineHours !== undefined && { engineHours: data.engineHours }),

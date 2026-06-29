@@ -6,13 +6,14 @@ import AircraftPage from "./pages/AircraftPage.js";
 import LogsPage from "./pages/LogsPage.js";
 import ReportsPage from "./pages/ReportsPage.js";
 import OwnersPage from "./pages/OwnersPage.js";
+import ModificationsPage from "./pages/ModificationsPage.js";
 
-type Tab = "pilots" | "aircraft" | "logs" | "reports" | "owners";
+type Tab = "pilots" | "aircraft" | "logs" | "reports" | "owners" | "modifications";
 
 function getInitialTab(): Tab {
   if (typeof window !== "undefined") {
     const saved = sessionStorage.getItem("activeTab") as Tab | null;
-    if (saved && ["pilots", "aircraft", "logs", "reports", "owners"].includes(saved))
+    if (saved && ["pilots", "aircraft", "logs", "reports", "owners", "modifications"].includes(saved))
       return saved;
   }
   return "pilots";
@@ -52,6 +53,8 @@ export default function App() {
         return <OwnersPage />;
       case "reports":
         return <ReportsPage />;
+      case "modifications":
+        return <ModificationsPage />;
     }
   }
 

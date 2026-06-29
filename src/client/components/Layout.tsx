@@ -7,7 +7,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import type { ReactNode } from "react";
 
-type Tab = "pilots" | "aircraft" | "logs" | "reports" | "owners";
+type Tab = "pilots" | "aircraft" | "logs" | "reports" | "owners" | "modifications";
 
 const tabs: { id: Tab; label: string }[] = [
   { id: "pilots", label: "Pilots" },
@@ -15,6 +15,7 @@ const tabs: { id: Tab; label: string }[] = [
   { id: "logs", label: "Flight Logs" },
   { id: "owners", label: "Owners" },
   { id: "reports", label: "Reports" },
+  { id: "modifications", label: "Modifications" },
 ];
 
 interface LayoutProps {

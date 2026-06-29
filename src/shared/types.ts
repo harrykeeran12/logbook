@@ -41,6 +41,22 @@ export interface FlightLog {
   plane?: Plane | null;
 }
 
+export type Status = "Complied" | "NotComplied";
+export type ModType = "AirworthinessDirective" | "ServiceBulletin" | "Modification";
+
+export interface ModificationDoc {
+  equipmentID: string;
+  subject: string;
+  dateOfModification: string;
+  status: Status;
+  type: ModType;
+  planePlaneID: string;
+  plane?: Plane;
+  modificationNotes: string | null;
+  partID: string;
+  serialNo: string;
+}
+
 export interface CategoryBreakdown {
   category: string | null;
   totalHours: number;

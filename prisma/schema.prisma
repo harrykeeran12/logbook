@@ -11,9 +11,10 @@ model Pilot {
   pilotName  String      @unique @db.VarChar(255)
   flightLogs FlightLog[]
 }
-enum TransponderType{
-ADSB
-MODE_S
+
+enum TransponderType {
+  ADSB
+  MODE_S
 }
 
 model Plane {
@@ -25,9 +26,9 @@ model Plane {
   owner           Owner             @relation(fields: [ownerOwnerID], references: [ownerID])
   ownerOwnerID    String
   equipmentLists  ModificationDoc[]
-  aircraftHours   String  @db.VarChar(6)
-  engineHours     String  @db.VarChar(6)
-  propellerHours  String  @db.VarChar(6)
+  aircraftHours   String            @db.VarChar(6)
+  engineHours     String            @db.VarChar(6)
+  propellerHours  String            @db.VarChar(6)
   totalFlights    Int
 }
 
@@ -62,6 +63,9 @@ model ModificationDoc {
   type               ModType
   plane              Plane    @relation(fields: [planePlaneID], references: [planeID])
   planePlaneID       String
+  modificationNotes  String   @db.Text
+  partID             String   @db.VarChar(12)
+  serialNo           String   @db.VarChar(9)
 }
 
 model FlyingSchool {
@@ -77,6 +81,6 @@ model Owner {
   telephoneNumber String  @db.VarChar(11)
   emailAddress    String  @db.VarChar(255)
   mobileNumber    String  @db.VarChar(11)
-  accountNumber   String @db.VarChar(8)
+  accountNumber   String  @db.VarChar(8)
   planes          Plane[]
 }
