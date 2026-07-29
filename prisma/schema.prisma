@@ -55,6 +55,7 @@ enum ModType {
   Modification
 }
 
+
 model ModificationDoc {
   equipmentID        String   @id @default(uuid())
   subject            String
